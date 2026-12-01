@@ -1,0 +1,125 @@
+/* Buttons */
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brown);
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--kh);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.2s,
+    box-shadow 0.25s;
+}
+
+.btn:hover {
+  background: var(--brown);
+  color: var(--ivory);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--solid {
+  background: var(--brown);
+  color: var(--ivory);
+}
+
+.btn--solid:hover {
+  background: var(--brown-deep);
+}
+
+/* gold-foil button with a light sweep */
+.btn--gold,
+.btn--gold:hover {
+  background: var(--foil);
+  background-size: 220% 100%;
+  border-color: #c9a24b;
+  color: var(--brown-deep);
+}
+
+.btn--gold {
+  position: relative;
+  overflow: hidden;
+  background-position: 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 20px -8px rgba(58, 30, 5, 0.55);
+  transition:
+    background-position 0.9s var(--ease),
+    transform 0.2s;
+}
+
+.btn--gold:hover {
+  background-position: 100% 0;
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: sweep 4.5s ease-in-out 2.5s infinite;
+  pointer-events: none;
+}
+
+.btn--pulse {
+  box-shadow: 0 0 0 0 rgba(217, 182, 97, 0.55);
+}
+
+/* solid button: gold foil */
+.btn--solid,
+.btn--solid:hover {
+  background: var(--foil);
+  background-size: 220% 100%;
+  border-color: #c9a24b;
+  color: var(--brown-deep);
+}
+
+.btn--solid {
+  background-position: 0 0;
+  transition:
+    background-position 0.9s var(--ease),
+    transform 0.2s;
+}
+
+.btn--solid:hover {
+  background-position: 100% 0;
+}
+
+.btn:not(.btn--solid):not(.btn--gold):hover {
+  background: #f3e1b8;
+  color: var(--brown-deep);
+}
+
+@keyframes sweep {
+  0% {
+    left: -60%;
+  }
+  30%,
+  100% {
+    left: 130%;
+  }
+}

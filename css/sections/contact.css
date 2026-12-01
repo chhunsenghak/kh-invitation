@@ -1,0 +1,99 @@
+/* Section: contact */
+
+/* ---------- contact ---------- */
+/* open layout: two centred columns split by a fading gold rule, no boxes */
+.contacts {
+  display: flex;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.contact {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.contact + .contact {
+  border-left: 1px solid;
+  border-image: linear-gradient(
+      180deg,
+      transparent,
+      var(--gold-2) 20%,
+      var(--gold-2) 80%,
+      transparent
+    )
+    1;
+}
+
+.contact__side {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--gold-ink);
+}
+
+.contact__side-en {
+  margin-bottom: 10px;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.contact__name {
+  font-family: var(--moul);
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--brown);
+  overflow-wrap: anywhere;
+}
+
+.contact__phone {
+  margin-bottom: 14px;
+  font-family: var(--num);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.call-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--seal);
+  color: var(--brown-deep);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 8px 18px -8px rgba(90, 50, 8, 0.6);
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.call-pill:hover {
+  filter: brightness(1.15);
+}
+
+.call-pill:active {
+  transform: scale(0.95);
+}
+
+.call-pill .ico {
+  width: 16px;
+  height: 16px;
+}

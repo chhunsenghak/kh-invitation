@@ -1,0 +1,155 @@
+/* Full-screen pages (js/app/pager.js)
+   Each section fills the screen. The next page slides up over the current
+   one, which drifts up a little underneath. A page taller than the screen
+   scrolls inside itself. Dots on the right show where you are. */
+
+:root {
+  --page-speed: 0.9s; /* keep in step with ANIM in js/app/pager.js */
+  --page-ease: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+html.pager,
+html.pager body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* the page column stays put; pages move inside it */
+.pager .invite {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pager .page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  transition: transform var(--page-speed) var(--page-ease);
+  will-change: transform;
+}
+.pager .page::-webkit-scrollbar {
+  display: none;
+}
+/* every page needs its own background, since pages lie on top of each other
+   (:where = weakest rule, so a section's own background still wins) */
+:where(.pager .page) {
+  background-color: var(--cream);
+}
+
+.pager .page.is-future {
+  transform: translateY(100%);
+}
+.pager .page.is-past {
+  transform: translateY(-28%);
+}
+.pager .page.is-current {
+  box-shadow: 0 -18px 40px -14px rgba(58, 30, 5, 0.4);
+}
+/* pages we can't see: skip drawing them (also keeps keyboard focus out) */
+.pager .page.is-away {
+  visibility: hidden;
+}
+/* while a finger drags a page, or on the very first paint: no slide animation */
+.pager-still .page {
+  transition: none !important;
+}
+
+/* content sits in the middle of the screen; a tall page simply starts at the top */
+.pager .page__in {
+  width: 100%;
+  margin: auto 0;
+}
+.pager .footer {
+  justify-content: center;
+}
+
+/* sections no longer touch each other, so the divider between them goes */
+.pager .section + .section::after {
+  display: none;
+}
+
+/* ---------- dots on the right ---------- */
+.pager-dots {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.is-open .pager-dots {
+  opacity: 1;
+}
+.pager-dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pager-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: rgba(138, 100, 32, 0.4);
+  transition:
+    width 0.3s,
+    height 0.3s,
+    background-color 0.3s;
+}
+.pager-dot.is-active::before {
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, #fff1c9, #d9b661 45%, #8a6420);
+  box-shadow: 0 0 0 2px rgba(255, 251, 240, 0.75);
+}
+
+/* ---------- "more below" arrow on the first page ---------- */
+.pager-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(4px + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  color: #5a3208;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.pager-hint .ico {
+  width: 26px;
+  height: 26px;
+}
+.is-open .pager-hint.is-shown {
+  opacity: 0.85;
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}

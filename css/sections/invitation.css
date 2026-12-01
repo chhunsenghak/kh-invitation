@@ -1,0 +1,180 @@
+/* Section: invitation letter on the paper scroll + parents */
+
+.lead {
+  max-width: 400px;
+  margin: 0 auto 12px;
+  font-size: 15px;
+  line-height: 1.95;
+  text-wrap: balance;
+}
+
+.lead-en {
+  max-width: 400px;
+  margin: 0 auto;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.parents {
+  display: grid;
+}
+
+.parent {
+  position: relative;
+  padding: 18px 10px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+}
+
+.parent::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 0.75px solid var(--line);
+  pointer-events: none;
+}
+
+.parent h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.parent__en {
+  font-family: var(--en);
+  font-size: 14px;
+}
+
+.parent p:not(.parent__en) {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+#invitation {
+  --scroll-w: calc(
+    min(100vw, var(--col)) - 24px
+  ); /* the scroll's drawn width */
+  padding: calc(var(--scroll-w) * 0.2 + 34px) 62px
+    calc(var(--scroll-w) * 0.25 + 36px);
+}
+
+#invitation::before {
+  content: "";
+  position: absolute;
+  inset: 22px 12px;
+  z-index: 0;
+  pointer-events: none;
+  border: 0 solid transparent;
+  border-image-source: url("../../assets/frames/scroll.webp");
+  border-image-slice: 310 105 185 105 fill;
+  border-image-width: calc(var(--scroll-w) * 0.4212) 14.27%
+    calc(var(--scroll-w) * 0.2514) 14.27%;
+  border-image-repeat: stretch;
+}
+
+#invitation > * {
+  position: relative;
+  z-index: 1;
+}
+
+#invitation .parents {
+  gap: 8px;
+}
+
+#invitation .parent {
+  background: rgba(255, 251, 240, 0.7);
+  padding: 14px 4px;
+}
+
+#invitation .parent p:not(.parent__en) {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.parents {
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 28px;
+}
+
+.parents::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  bottom: 6%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #c9a24b 22%,
+    #c9a24b 78%,
+    transparent
+  );
+}
+
+.parents::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff1c9, #d9b661 45%, #8a6420);
+}
+
+.parent,
+#invitation .parent {
+  background: none;
+  border: 0;
+  padding: 0 8px;
+}
+
+.parent::before {
+  display: none;
+}
+
+.parent__icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 2px 3px rgba(90, 50, 8, 0.3));
+}
+
+.parent h3 {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--gold-ink);
+}
+
+.parent__en {
+  margin-bottom: 8px;
+  font-style: italic;
+  color: var(--soft);
+}
+
+.parent p:not(.parent__en),
+#invitation .parent p:not(.parent__en) {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+#invitation {
+  background:
+    url("../../assets/kbach/damask.svg") center / 44px 44px repeat,
+    radial-gradient(ellipse 90% 70% at 50% 40%, #f6dc98 0%, #e2b964 55%, #c08c35 100%);
+}
+
+#invitation::before {
+  filter: drop-shadow(0 14px 22px rgba(90, 50, 8, 0.45));
+}

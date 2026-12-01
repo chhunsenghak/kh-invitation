@@ -1,0 +1,125 @@
+/* Section: pre-wedding film */
+
+/* ---------- video ---------- */
+.video {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 20px;
+  border: 1.5px solid var(--gold-2);
+  background: #2a1a14;
+  overflow: hidden;
+}
+
+.video__poster {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.8);
+}
+
+.video__ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--parch-2);
+}
+
+.video__label {
+  max-width: calc(100% - 24px);
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(58, 30, 5, 0.7);
+  font-family: var(--kh);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--gold-light);
+}
+
+.video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video video {
+  z-index: 2;
+  background: #000;
+  object-fit: contain;
+}
+
+.play {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--foil);
+  color: var(--brown);
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 20px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s var(--ease);
+}
+
+.play:hover {
+  transform: scale(1.08);
+}
+
+.play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.play::before,
+.play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  animation: ring 2.2s ease-out infinite;
+}
+
+.play::after {
+  animation-delay: 1.1s;
+}
+
+.quote {
+  max-width: 360px;
+  margin: 0 auto;
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* caption in Khmer, then English */
+.quote-kh {
+  max-width: 340px;
+  margin: 0 auto 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--brown);
+  text-wrap: balance;
+}
+
+/* vertical (phone) video: tall box, kept short enough to fit on the screen */
+.video.is-portrait {
+  aspect-ratio: 9 / 16;
+  max-width: min(300px, calc(54svh * 9 / 16));
+  transition: max-width 0.4s var(--ease);
+}

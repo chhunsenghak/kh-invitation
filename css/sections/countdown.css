@@ -1,0 +1,226 @@
+/* Section: countdown
+   A big gold dial counts the days: a gold arc sweeps away the seconds of
+   each minute with a bright dot riding on its end, an ornamental ring turns
+   slowly around it. Hours / minutes / seconds sit below on three small cards
+   (card style: css/parts/cards.css). Then the date in Khmer. */
+
+/* soft light behind the dial on the warm cream page */
+#countdown {
+  background:
+    radial-gradient(ellipse 85% 48% at 50% 40%, #fff8e6 0%, rgba(255, 248, 230, 0) 72%),
+    var(--cream-2);
+}
+
+.cd-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ---------- the dial ---------- */
+.cd-dial {
+  position: relative;
+  width: min(66vw, 250px);
+  aspect-ratio: 1;
+  margin-top: 6px;
+}
+.cd-dial > .sparkles {
+  inset: -14%;
+  z-index: 0;
+}
+
+/* ornamental ring (dashed circle + four diamonds), turning slowly */
+.cd-dial__halo {
+  position: absolute;
+  inset: -9%;
+  width: 118%;
+  height: 118%;
+  color: #c9a24b;
+  opacity: 0.85;
+  animation: spin 70s linear infinite;
+}
+
+.cd-dial__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cd-dial__track {
+  fill: none;
+  stroke: rgba(201, 162, 75, 0.28);
+  stroke-width: 3;
+}
+/* 60 small tick marks, one per second */
+.cd-dial__ticks {
+  fill: none;
+  stroke: rgba(138, 100, 32, 0.45);
+  stroke-width: 4;
+  stroke-dasharray: 0.1 0.9;
+}
+/* gold arc: seconds left in this minute (length set by countdown.js) */
+.cd-dial__sweep {
+  fill: none;
+  stroke: url(#g-foil);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 60 60;
+  transform: rotate(-90deg);
+  transform-origin: 100px 100px;
+  filter: drop-shadow(0 0 3px rgba(233, 196, 106, 0.8));
+}
+.cd-dial__orbit {
+  transform-origin: 100px 100px;
+}
+.cd-dial__orbit circle {
+  fill: #fff6d8;
+  stroke: #c9a24b;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.95));
+}
+/* glide between seconds (only after the first tick, so it doesn't spin in on load) */
+.cd-dial.is-live .cd-dial__sweep {
+  transition: stroke-dasharray 1s linear;
+}
+.cd-dial.is-live .cd-dial__orbit {
+  transition: transform 1s linear;
+}
+
+/* cream centre disc with a double gold line */
+.cd-dial__face {
+  position: absolute;
+  inset: 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 32%, #fffdf6 0%, #fbf0d6 62%, #f0d9a4 100%);
+  box-shadow:
+    inset 0 0 0 1px #d9b661,
+    inset 0 0 0 5px #fffbf0,
+    inset 0 0 0 6px rgba(201, 162, 75, 0.55),
+    0 12px 26px -10px rgba(90, 50, 8, 0.5);
+}
+.cd-dial__num {
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: clamp(48px, 15vw, 62px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  background: linear-gradient(180deg, #c8963a 0%, #8a5a14 55%, #5a3208 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+.cd-dial__num.tick {
+  animation: day-pop 0.7s var(--ease);
+}
+.cd-dial__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--gold-ink);
+}
+.cd-dial__label span {
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- hours / minutes / seconds ---------- */
+.cd-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 290px;
+}
+.cd {
+  position: relative;
+  padding: 14px 4px 10px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.cd::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 0.75px solid var(--line);
+  pointer-events: none;
+}
+.cd__num {
+  display: block;
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--brown);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cd__num.tick {
+  animation: tick 0.55s var(--ease);
+}
+.cd__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+.cd__label span {
+  display: block;
+  font-family: var(--en);
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- date + "today is the day" ---------- */
+.cd-when {
+  margin: 24px 0 18px;
+  padding-top: 16px;
+  background: url("../../assets/kbach/divider.svg") center top / 160px 10px no-repeat;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--brown);
+}
+.countdown-done {
+  font-family: var(--moul);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+@keyframes tick {
+  from {
+    transform: translateY(-45%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes day-pop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}

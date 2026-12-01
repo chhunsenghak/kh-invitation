@@ -1,0 +1,21 @@
+/* Shared card: cream, double gold line, kbach flower in each corner */
+
+/* shared card: cream, double gold line, small kbach flower in each corner */
+.cd,
+.pg__card,
+.map {
+  background:
+    url("../../assets/kbach/flower.svg") left 5px top 5px / 11px 11px no-repeat,
+    url("../../assets/kbach/flower.svg") right 5px top 5px / 11px 11px no-repeat,
+    url("../../assets/kbach/flower.svg") left 5px bottom 5px / 11px 11px no-repeat,
+    url("../../assets/kbach/flower.svg") right 5px bottom 5px / 11px 11px no-repeat,
+    #fffbf0;
+  border: 1px solid #d9b661;
+}
+
+.cd::before,
+.pg__card::before,
+.map::before {
+  inset: 4px;
+  border: 0.75px solid rgba(201, 162, 75, 0.55);
+}

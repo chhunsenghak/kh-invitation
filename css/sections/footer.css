@@ -1,0 +1,99 @@
+/* Footer: thank-you */
+
+.garland--footer {
+  top: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  position: relative;
+  padding: 72px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  isolation: isolate;
+}
+
+.footer > .sparkles {
+  z-index: -1;
+}
+
+.footer__lotus {
+  width: 70px;
+  height: 35px;
+  color: var(--gold);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.footer__kh {
+  font-family: var(--moul);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.footer__en {
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 18px;
+}
+
+.footer__names {
+  margin-top: 8px;
+  font-family: var(--en);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* footer: gold-cream with bronze lettering */
+.footer {
+  background: radial-gradient(
+    ellipse 110% 80% at 50% 30%,
+    #fff6e0 0%,
+    #f1ddb0 55%,
+    #dcbf7c 100%
+  );
+  color: var(--brown);
+}
+
+.footer .shine {
+  background-image: linear-gradient(
+    100deg,
+    #5a3208 0%,
+    #8a5a14 22%,
+    #c8963a 40%,
+    #7a4a10 58%,
+    #5a3208 78%,
+    #8a5a14 100%
+  );
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+}
+
+.footer__en {
+  color: var(--soft);
+}
+
+.footer__names,
+.footer__lotus {
+  color: var(--gold-ink);
+}
+
+.footer .sparkle {
+  color: var(--gold-2);
+}
+
+/* "back to start" button: returns to the invitation scroll */
+.footer__top {
+  margin-top: 26px;
+}
+.footer__top-ico {
+  transform: rotate(180deg); /* chevron points up */
+}
+.footer__top span {
+  font-family: var(--en);
+  font-size: 15px;
+}

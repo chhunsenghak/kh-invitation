@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="18" viewBox="0 0 220 18">
+  <!-- Section-heading rule: kbach hien curl-and-flame at each end, gold line, diamonds by the lotus -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3D99A" />
+      <stop offset=".6" stop-color="#C9A24B" />
+      <stop offset="1" stop-color="#8A6420" />
+    </linearGradient>
+    <g id="u">
+      <path d="M6 4 C14 -4 26 -8 36 -6 C32 -4 31 -2 33 -1 C37 -3 42 -4 46 -2 C42 0 39 2 39 4 C42 4 44 6 44 8 C39 7 34 8 28 10 C20 12 12 10 6 4 Z" />
+      <path d="M0 0 C0 -10 10 -16 18 -12 C24 -9 24 -1 18 1 C13 3 10 -2 13 -4 C11 -1 15 1 17 -2 C19 -6 15 -10 10 -9 C4 -8 2 -3 3 2 Z" />
+    </g>
+  </defs>
+  <g fill="url(#g)" stroke="#8A6420" stroke-width="1" stroke-linejoin="round">
+    <use href="#u" transform="translate(26 9.5) scale(-.5 .5)" />
+    <use href="#u" transform="translate(194 9.5) scale(.5)" />
+    <path d="M80 9.5 l3.5 -3.5 3.5 3.5 -3.5 3.5 z" stroke-width=".4" />
+    <path d="M133 9.5 l3.5 -3.5 3.5 3.5 -3.5 3.5 z" stroke-width=".4" />
+  </g>
+  <path d="M26 9.5 H79 M141 9.5 H194" stroke="#C9A24B" stroke-width="1.1" />
+</svg>

@@ -1,0 +1,632 @@
+/* Cover (first screen)
+   Ivory-to-champagne background with a faint gold damask, framed by gold
+   kbach bands on dark bronze (corner pieces, a kbach flower and swag at the
+   top, a lotus-bud crest row at the bottom, a light gliding around the bands),
+   jasmine + rumduol bunches in the bottom corners, soft turning light rays
+   behind the couple's initials; names, date, guest-name plate, open button.
+   Opening: seal spins away, light bursts, the two halves part like doors. */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  color: #4a2606;
+  text-align: center;
+  overflow: hidden;
+}
+.no-js .cover,
+.no-js .scene {
+  display: none;
+}
+.cover.is-gone {
+  display: none;
+}
+
+/* ---------- background: two halves that open like doors ---------- */
+.cover__door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    url("../../assets/kbach/damask.svg") var(--seam) top / 44px 44px repeat,
+    radial-gradient(ellipse 120% 75% at var(--glow-x) 40%, #fffaf0 0%, #f8ebcd 42%, #ecd29c 78%, #d9b56f 100%);
+  background-blend-mode: soft-light, normal;
+  transition: transform 1.5s cubic-bezier(0.77, 0, 0.18, 1) 0.45s;
+}
+.cover__door--left {
+  left: 0;
+  --glow-x: 100%;
+  --seam: right; /* the pattern meets the other half exactly, so no line shows in the middle */
+}
+.cover__door--right {
+  right: 0;
+  --glow-x: 0%;
+  --seam: left;
+}
+
+/* burst of warm light through the opening seam */
+.cover__light {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 50%;
+  z-index: 1;
+  width: 40px;
+  margin-left: -20px;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    #fffbf0 0%,
+    rgba(255, 240, 206, 0.9) 30%,
+    rgba(240, 205, 140, 0.35) 60%,
+    transparent 75%
+  );
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+.cover > .petals {
+  z-index: 2;
+  transition: opacity 0.5s;
+}
+
+/* ---------- content column ---------- */
+.cover__content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  max-width: var(--col);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  --frame-edge: 30px; /* band width of the kbach frame (it touches the screen edge) */
+  padding: clamp(112px, 17vh, 150px) 52px clamp(86px, 12vh, 104px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s var(--ease);
+}
+.cover__content > .sparkles {
+  z-index: -1;
+}
+.cover .sparkle {
+  color: var(--gold-2);
+}
+
+/* ---------- kbach frame (like the earlier design, bands on dark bronze) ---------- */
+.kframe {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --ko: 0px; /* gap between the screen edge and the bands: none */
+  --kb: 30px;
+}
+
+.kframe__band {
+  position: absolute;
+  overflow: hidden;
+  background-color: #3a2208;
+  box-shadow:
+    inset 0 0 0 1px #c9a24b,
+    inset 0 0 0 3px #3a2208,
+    inset 0 0 0 4px rgba(217, 182, 97, 0.5);
+}
+/* kbach band: interlocking curl-and-flame units (kbach hien) — artwork in assets/kbach/ */
+.kframe__band--left,
+.kframe__band--right {
+  top: calc(var(--ko) + var(--kb));
+  bottom: calc(var(--ko) + var(--kb));
+  width: var(--kb);
+  background-image: url("../../assets/kbach/band-v.svg");
+  background-size: 26px 52px;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+.kframe__band--left {
+  left: var(--ko);
+}
+.kframe__band--right {
+  right: var(--ko);
+}
+.kframe__band--top,
+.kframe__band--bottom {
+  left: var(--ko);
+  right: var(--ko);
+  height: var(--kb);
+  background-image: url("../../assets/kbach/band-h.svg");
+  background-size: 52px 26px;
+  background-repeat: repeat-x;
+  background-position: center center;
+}
+.kframe__band--top {
+  top: var(--ko);
+}
+.kframe__band--bottom {
+  bottom: var(--ko);
+}
+
+/* a gleam of light that travels around the frame: top → right → bottom → left */
+.kframe__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  animation: 8s linear infinite;
+}
+.kframe__band--top::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 236, 180, 0.5),
+    transparent
+  );
+  background-size: 24% 100%;
+  animation-name: glint-right;
+}
+.kframe__band--right::after {
+  background-image: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 236, 180, 0.5),
+    transparent
+  );
+  background-size: 100% 20%;
+  animation-name: glint-down;
+  animation-delay: 2s;
+}
+.kframe__band--bottom::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 236, 180, 0.5),
+    transparent
+  );
+  background-size: 24% 100%;
+  animation-name: glint-left;
+  animation-delay: 4s;
+}
+.kframe__band--left::after {
+  background-image: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 236, 180, 0.5),
+    transparent
+  );
+  background-size: 100% 20%;
+  animation-name: glint-up;
+  animation-delay: 6s;
+}
+.kframe__band::after {
+  mix-blend-mode: screen;
+}
+
+/* corner pieces: rosette on the band junction, flame leaves running along both bands */
+.kframe__corner {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 3px 5px rgba(58, 30, 5, 0.55));
+}
+.kframe__corner svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.kframe__corner--tl {
+  top: calc(var(--ko) - 1px);
+  left: calc(var(--ko) - 1px);
+}
+.kframe__corner--tr {
+  top: calc(var(--ko) - 1px);
+  right: calc(var(--ko) - 1px);
+  transform: scaleX(-1);
+}
+.kframe__corner--bl {
+  bottom: calc(var(--ko) - 1px);
+  left: calc(var(--ko) - 1px);
+  transform: scaleY(-1);
+}
+.kframe__corner--br {
+  bottom: calc(var(--ko) - 1px);
+  right: calc(var(--ko) - 1px);
+  transform: scale(-1, -1);
+}
+/* four-petal kbach flower at the top centre */
+.kframe__medal {
+  position: absolute;
+  top: var(--ko); /* sits on the top band, fully on screen */
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  filter: drop-shadow(0 4px 8px rgba(58, 30, 5, 0.6));
+}
+.kframe__medal svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* gold swag hanging from the centre flower, curling at both ends */
+.kframe__arch {
+  position: absolute;
+  top: calc(var(--ko) + var(--kb));
+  left: calc(var(--ko) + var(--kb));
+  width: calc(100% - 2 * (var(--ko) + var(--kb)));
+  height: 64px;
+  overflow: visible;
+}
+.kframe__arch path {
+  fill: none;
+  stroke: #d9b661;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.kframe__arch-outer {
+  stroke-width: 2.4;
+}
+.kframe__arch-inner {
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+/* lotus-bud crest row standing on the bottom band */
+.kframe__crest {
+  position: absolute;
+  left: calc(var(--ko) + var(--kb));
+  right: calc(var(--ko) + var(--kb));
+  bottom: calc(var(--ko) + var(--kb) - 1px);
+  height: 31px;
+  background: url("../../assets/kbach/crest.svg") center bottom / 17px 31px
+    repeat-x;
+  filter: drop-shadow(0 -2px 3px rgba(58, 30, 5, 0.35));
+}
+
+@keyframes glint-right {
+  0% {
+    background-position: -100% 0;
+  }
+  25%,
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes glint-left {
+  0% {
+    background-position: 200% 0;
+  }
+  25%,
+  100% {
+    background-position: -100% 0;
+  }
+}
+@keyframes glint-down {
+  0% {
+    background-position: 0 -100%;
+  }
+  25%,
+  100% {
+    background-position: 0 200%;
+  }
+}
+@keyframes glint-up {
+  0% {
+    background-position: 0 200%;
+  }
+  25%,
+  100% {
+    background-position: 0 -100%;
+  }
+}
+
+/* jasmine + rumduol bunches in the bottom corners, swaying softly */
+.bouquet {
+  position: absolute;
+  bottom: calc(var(--frame-edge) + 22px); /* standing on the lotus-bud crest row */
+  z-index: 1;
+  width: clamp(66px, 19vw, 86px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(58, 30, 5, 0.35));
+}
+.bouquet svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bouquet--bl {
+  left: calc(var(--frame-edge) - 2px);
+  transform-origin: bottom left;
+  animation: bouquet-sway 6s ease-in-out infinite alternate;
+}
+.bouquet--br {
+  right: calc(var(--frame-edge) - 2px);
+  transform-origin: bottom right;
+  animation: bouquet-sway 6s ease-in-out -3s infinite alternate-reverse;
+}
+.bouquet--br svg {
+  transform: scaleX(-1);
+}
+@keyframes bouquet-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* ---------- title ---------- */
+.cover__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cover__title {
+  margin: 0;
+  font-family: var(--moul);
+  font-weight: 400;
+  font-size: clamp(20px, 6vw, 25px);
+  line-height: 1.9;
+}
+.cover .shine {
+  background-image: linear-gradient(100deg, #5a3208 0%, #8a5a14 22%, #c8963a 40%, #7a4a10 58%, #5a3208 78%, #8a5a14 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+}
+.cover__sub {
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: #6b4a22;
+}
+
+/* ---------- seal with the couple's initials + light rays ---------- */
+.cover__knot {
+  position: relative;
+  width: clamp(124px, 36vw, 156px);
+  aspect-ratio: 1;
+}
+.cover__rays {
+  position: absolute;
+  inset: -62%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 252, 240, 0.95) 0%, rgba(255, 246, 220, 0.6) 26%, rgba(255, 246, 220, 0) 52%),
+    repeating-conic-gradient(from 0deg, rgba(255, 244, 210, 0) 0deg 7deg, rgba(255, 240, 196, 0.75) 9deg, rgba(255, 244, 210, 0) 11deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: spin 80s linear infinite;
+  pointer-events: none;
+}
+.cover__seal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.cover__seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a97f30;
+  animation: spin 40s linear infinite;
+}
+.cover__seal-mono {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  font-family: var(--moul);
+  font-size: clamp(34px, 10vw, 44px);
+  line-height: 1.4;
+  animation: knot-breathe 4.5s ease-in-out infinite;
+}
+.cover__seal-mono [data-mono] {
+  background: linear-gradient(135deg, #8a5a14 0%, #c8963a 40%, #5a3208 70%, #a97f30 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
+}
+.cover__seal-amp {
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 0.5em;
+  color: #a97f30;
+}
+
+/* ---------- names, date, guest ---------- */
+.cover__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cover__couple {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 6px;
+  font-family: var(--moul);
+  font-size: 17px;
+  line-height: 1.8;
+  color: #4a2606;
+}
+.cover__amp {
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--gold-ink);
+}
+.cover__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 12px;
+  padding-top: 14px;
+  background: url("../../assets/kbach/divider.svg") center top / 160px 10px no-repeat;
+}
+.cover__date-kh {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #8a5a14;
+}
+.cover__dear {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--gold-ink);
+}
+
+/* guest name: cream plate with a double gold border, gold corner brackets
+   and a small gold diamond on each side */
+.cover__guest {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: 100%;
+  margin: 8px 0 22px;
+  padding: 8px 34px;
+  border: 1.5px solid #c9a24b;
+  border-radius: 3px;
+  background:
+    linear-gradient(#b8923f, #b8923f) left 7px top 7px / 12px 1.5px no-repeat,
+    linear-gradient(#b8923f, #b8923f) left 7px top 7px / 1.5px 12px no-repeat,
+    linear-gradient(#b8923f, #b8923f) right 7px top 7px / 12px 1.5px no-repeat,
+    linear-gradient(#b8923f, #b8923f) right 7px top 7px / 1.5px 12px no-repeat,
+    linear-gradient(#b8923f, #b8923f) left 7px bottom 7px / 12px 1.5px no-repeat,
+    linear-gradient(#b8923f, #b8923f) left 7px bottom 7px / 1.5px 12px no-repeat,
+    linear-gradient(#b8923f, #b8923f) right 7px bottom 7px / 12px 1.5px no-repeat,
+    linear-gradient(#b8923f, #b8923f) right 7px bottom 7px / 1.5px 12px no-repeat,
+    linear-gradient(180deg, #fffbf0 0%, #fbf0d8 55%, #f3e1b8 100%);
+  box-shadow:
+    inset 0 0 0 3px #fffbf0,
+    inset 0 0 0 4px rgba(201, 162, 75, 0.65),
+    0 10px 22px -10px rgba(90, 50, 8, 0.55);
+  font-family: var(--moul);
+  font-size: clamp(16px, 5vw, 20px);
+  line-height: 1.9;
+  white-space: nowrap;
+  color: #4a2606;
+}
+.cover__guest::before,
+.cover__guest::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff1c9, #d9b661 45%, #8a6420);
+  box-shadow:
+    0 0 0 2px #fffbf0,
+    0 0 0 3px #c9a24b;
+}
+.cover__guest::before {
+  left: -6px;
+}
+.cover__guest::after {
+  right: -6px;
+}
+
+/* ---------- entrance ---------- */
+.cover .rise {
+  animation: rise 1s var(--ease) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.12s);
+}
+.cover .btn--pulse {
+  animation:
+    rise 1s var(--ease) both,
+    pulse 2.4s ease-out 2.2s infinite;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.12s), 2.2s;
+}
+
+/* ---------- opening: seal spins away, text fades, light bursts, doors part ---------- */
+.cover.is-opening .cover__content {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition-delay: 0.25s;
+}
+.cover.is-opening .cover__seal {
+  animation: knot-release 0.8s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.cover.is-opening > .petals {
+  opacity: 0;
+}
+.cover.is-opening .cover__light {
+  animation: seam-light 1.9s ease-out 0.35s forwards;
+}
+.cover.is-opening .cover__door--left {
+  transform: translateX(-101%);
+}
+.cover.is-opening .cover__door--right {
+  transform: translateX(101%);
+}
+
+/* ---------- invitation page: guest line ---------- */
+.guest-line {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--gold-ink);
+}
+.guest-line strong {
+  display: block;
+  font-family: var(--moul);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--brown);
+}
+
+@keyframes knot-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(4deg);
+  }
+}
+@keyframes knot-release {
+  30% {
+    transform: scale(1.12) rotate(40deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7) rotate(220deg);
+    opacity: 0;
+  }
+}
+@keyframes seam-light {
+  0% {
+    opacity: 0;
+    width: 40px;
+    margin-left: -20px;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    width: 260vw;
+    margin-left: -130vw;
+  }
+}
+
+/* coming back from the thank-you page: the cover fades in */
+.cover.is-back {
+  animation: fadeIn 0.7s ease both;
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="-10 -10 20 20">
+  <!-- Small gold kbach flower for card corners -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3D99A" />
+      <stop offset=".55" stop-color="#C9A24B" />
+      <stop offset="1" stop-color="#8A6420" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)" stroke="#8A6420" stroke-width=".35">
+    <path d="M0 -1.5 C2.2 -3 2.4 -6.5 0 -9 C-2.4 -6.5 -2.2 -3 0 -1.5 Z" />
+    <path d="M0 -1.5 C2.2 -3 2.4 -6.5 0 -9 C-2.4 -6.5 -2.2 -3 0 -1.5 Z" transform="rotate(90)" />
+    <path d="M0 -1.5 C2.2 -3 2.4 -6.5 0 -9 C-2.4 -6.5 -2.2 -3 0 -1.5 Z" transform="rotate(180)" />
+    <path d="M0 -1.5 C2.2 -3 2.4 -6.5 0 -9 C-2.4 -6.5 -2.2 -3 0 -1.5 Z" transform="rotate(270)" />
+    <path d="M0 -2 L1 -5.5 L0 -7 L-1 -5.5 Z" transform="rotate(45)" />
+    <path d="M0 -2 L1 -5.5 L0 -7 L-1 -5.5 Z" transform="rotate(135)" />
+    <path d="M0 -2 L1 -5.5 L0 -7 L-1 -5.5 Z" transform="rotate(225)" />
+    <path d="M0 -2 L1 -5.5 L0 -7 L-1 -5.5 Z" transform="rotate(315)" />
+  </g>
+  <circle r="2.1" fill="#FFF6D8" stroke="#A97F30" stroke-width=".6" />
+</svg>
