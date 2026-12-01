@@ -51,6 +51,15 @@
   hint.appendChild(U.icon("i-chevron"));
   main.appendChild(hint);
 
+  /* slim silk sbai frame (like the cover) that stays still while pages slide under it */
+  var silk = U.el("div", "page-silk");
+  silk.setAttribute("aria-hidden", "true");
+  ["band page-silk__band--top", "band page-silk__band--bottom", "pearls page-silk__pearls--top",
+    "pearls page-silk__pearls--bottom", "side page-silk__side--left", "side page-silk__side--right"].forEach(function (c) {
+    silk.appendChild(U.el("div", "page-silk__" + c));
+  });
+  main.appendChild(silk);
+
   /* ---------- moving between pages ---------- */
   function atTop(p) {
     return p.scrollTop <= 1;

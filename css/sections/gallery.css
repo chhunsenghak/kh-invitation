@@ -331,3 +331,65 @@
     opacity: 1;
   }
 }
+
+/* ============ silk sbai style ============ */
+
+/* photo in a silk mat: cream band and a fine gold edge around the gold frame */
+.stage {
+  border: 1px solid #a97f30;
+  box-shadow:
+    0 0 0 4px #fffaf0,
+    0 0 0 5px #c9a24b,
+    0 18px 30px -14px rgba(90, 50, 8, 0.55);
+}
+
+/* previous / next: small woven lozenges in cream silk */
+.stage .stage__nav {
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  border: 1px solid #b8923f;
+  background: rgba(255, 250, 240, 0.88);
+  box-shadow:
+    inset 0 0 0 2px #fffaf0,
+    inset 0 0 0 3px rgba(201, 162, 75, 0.6),
+    0 4px 10px -4px rgba(58, 30, 5, 0.5);
+  color: var(--brown-deep);
+}
+.stage .stage__nav:hover {
+  background: #fff3d6;
+}
+.stage .stage__nav:active {
+  transform: rotate(45deg) scale(0.92);
+}
+.stage .stage__nav .ico {
+  transform: rotate(-45deg);
+}
+.stage .stage__nav--prev {
+  left: 18px;
+}
+.stage .stage__nav--next {
+  right: 18px;
+}
+
+/* photo counter on a small cream plate */
+.stage__count {
+  border-radius: 3px;
+  border: 1px solid #c9a24b;
+  background: rgba(255, 250, 240, 0.9);
+  color: var(--brown);
+}
+
+/* thumbnails: fine gold edge; the chosen one gets the cream-and-gold double edge */
+.thumb {
+  border: 1px solid #c9a24b;
+  border-radius: 2px;
+}
+.thumb.is-active {
+  border: 1px solid #a97f30;
+  box-shadow:
+    0 0 0 2px #fffaf0,
+    0 0 0 3px #c9a24b;
+}

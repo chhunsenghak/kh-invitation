@@ -66,3 +66,14 @@
     opacity: 0;
   }
 }
+
+/* light sliding along the silk sbai hems (cover + pages) */
+@keyframes sbai-shine {
+  0% {
+    background-position: -70% 0;
+  }
+  60%,
+  100% {
+    background-position: 170% 0;
+  }
+}

@@ -41,16 +41,6 @@
 
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-lotus" viewBox="0 0 120 60">
-      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M60 4 C70 18 70 36 60 52 C50 36 50 18 60 4 Z" />
-        <path d="M60 52 C46 44 34 30 32 14 C44 20 54 34 60 52 Z" />
-        <path d="M60 52 C74 44 86 30 88 14 C76 20 66 34 60 52 Z" />
-        <path d="M60 54 C40 54 20 44 8 30 C26 30 46 40 60 54 Z" />
-        <path d="M60 54 C80 54 100 44 112 30 C94 30 74 40 60 54 Z" />
-        <path d="M30 58 H90" />
-      </g>
-    </symbol>
     <symbol id="i-lotus-sm" viewBox="0 0 120 60">
       <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
         <path d="M60 4 C70 18 70 36 60 52 C50 36 50 18 60 4 Z" />
@@ -211,52 +201,6 @@
         <feDropShadow dx=".6" dy=".8" stdDeviation=".35" flood-color="#2A040B" flood-opacity=".7" />
       </filter>
     </defs>
-    <!-- four-petal kbach flower with curled petals -->
-    <!-- kbach hien unit: tapering spiral curl flowing into a three-tipped flame leaf (points right) -->
-    <symbol id="i-khien" viewBox="-4 -16 50 30" overflow="visible">
-      <g fill="url(#g-foil)" stroke="#8A6420" stroke-width=".6" stroke-linejoin="round" filter="url(#f-emboss)">
-        <path
-          d="M6 4 C14 -4 26 -8 36 -6 C32 -4 31 -2 33 -1 C37 -3 42 -4 46 -2 C42 0 39 2 39 4 C42 4 44 6 44 8 C39 7 34 8 28 10 C20 12 12 10 6 4 Z" />
-        <path
-          d="M0 0 C0 -10 10 -16 18 -12 C24 -9 24 -1 18 1 C13 3 10 -2 13 -4 C11 -1 15 1 17 -2 C19 -6 15 -10 10 -9 C4 -8 2 -3 3 2 Z" />
-      </g>
-      <path d="M10 4 C18 1 28 0 38 1" fill="none" stroke="#8A6420" stroke-width=".5" />
-      <circle cx="14.5" cy="-4.5" r="1.2" fill="#8A6420" />
-    </symbol>
-    <!-- corner piece: rosette with flame leaves running along both edges (corner = top-left) -->
-    <symbol id="i-kcorner" viewBox="0 0 100 100">
-      <g id="kc-arm">
-        <use href="#i-khien" x="26" y="3" width="40" height="24" />
-        <use href="#i-khien" x="58" y="7" width="28" height="17" />
-        <use href="#i-khien" x="80" y="10" width="18" height="11" />
-      </g>
-      <use href="#kc-arm" transform="matrix(0 1 1 0 0 0)" />
-      <use href="#i-khien" x="0" y="0" width="34" height="20" transform="translate(24 30) rotate(45)" />
-      <use href="#i-kflower" x="0" y="0" width="32" height="32" />
-    </symbol>
-    <symbol id="i-leaf" viewBox="-4 -12 8 24">
-      <path d="M0 12 C4.2 4 4.2 -6 0 -12 C-4.2 -6 -4.2 4 0 12 Z" fill="#6F7F4E" />
-      <path d="M0 11 V-10" stroke="#9AAA72" stroke-width=".6" />
-    </symbol>
-    <symbol id="i-bouquet" viewBox="0 0 150 150" overflow="visible">
-      <g transform="translate(8 142)">
-        <use href="#i-leaf" x="-8" y="-62" width="16" height="62" transform="rotate(4)" />
-        <use href="#i-leaf" x="-7" y="-84" width="14" height="84" transform="rotate(22)" />
-        <use href="#i-leaf" x="-8" y="-70" width="16" height="70" transform="rotate(40)" />
-        <use href="#i-leaf" x="-7" y="-92" width="14" height="92" transform="rotate(56)" />
-        <use href="#i-leaf" x="-8" y="-66" width="16" height="66" transform="rotate(74)" />
-        <use href="#i-leaf" x="-6" y="-50" width="12" height="50" transform="rotate(88)" />
-        <use href="#i-jasmine" x="0" y="-62" width="18" height="18" />
-        <use href="#i-rumduol" x="14" y="-84" width="32" height="32" />
-        <use href="#i-jasmine" x="18" y="-40" width="16" height="16" />
-        <use href="#i-jasmine" x="48" y="-78" width="20" height="20" />
-        <use href="#i-rumduol" x="40" y="-50" width="28" height="28" />
-        <use href="#i-jasmine" x="70" y="-30" width="18" height="18" />
-        <use href="#i-jasmine" x="62" y="-58" width="13" height="13" />
-        <circle cx="8" cy="-80" r="2.6" fill="#FBE6B4" />
-        <circle cx="84" cy="-12" r="2.6" fill="#FBE6B4" />
-      </g>
-    </symbol>
     <symbol id="i-kflower" viewBox="-50 -50 100 100">
       <g fill="url(#g-foil)" stroke="#8A6420" stroke-width=".8">
         <path d="M0 -10 C3 -16 4 -24 0 -33 C-4 -24 -3 -16 0 -10 Z" transform="rotate(45)" />
@@ -273,16 +217,6 @@
       <circle r="6" style="fill: var(--kf-center, #5A0B18)" />
       <circle r="2.4" fill="#F3D99A" />
     </symbol>
-    <!-- gold lotus-bud drop at the end of each hanging chain -->
-    <symbol id="i-kdrop" viewBox="-10 -4 20 34">
-      <g fill="url(#g-foil)" stroke="#8A6420" stroke-width=".6">
-        <path d="M0 6 C-6 6 -9 2 -9 -2 C-5 1 -2 3 0 6 Z" />
-        <path d="M0 6 C6 6 9 2 9 -2 C5 1 2 3 0 6 Z" />
-        <path d="M0 2 C7 8 8 18 0 30 C-8 18 -7 8 0 2 Z" />
-        <circle cy="0" r="3" />
-      </g>
-      <path d="M0 8 V26" stroke="#8A6420" stroke-width=".6" />
-    </symbol>
 
   </svg>
 
@@ -297,19 +231,7 @@
       <p class="scene__names" lang="en"><span data-field="groom.en"></span> &amp; <span data-field="bride.en"></span>
       </p>
     </div>
-    <svg class="scene__rail" aria-hidden="true" preserveAspectRatio="none">
-      <defs>
-        <pattern id="p-baluster" width="22" height="56" patternUnits="userSpaceOnUse">
-          <path d="M7 0h8v5c-5 5 4 12 0 19c5 6-4 14 0 22v10h-8v-10c4-8-5-16 0-22c-4-7 5-14 0-19z" fill="#FBF4E6"
-            stroke="#E6D3A8" stroke-width=".6" />
-        </pattern>
-      </defs>
-      <rect x="0" y="22" width="100%" height="10" fill="#FBF4E6" />
-      <rect x="0" y="31" width="100%" height="2" fill="#E6D3A8" />
-      <rect x="0" y="33" width="100%" height="56" fill="url(#p-baluster)" />
-      <rect x="0" y="89" width="100%" height="12" fill="#F3E6CC" />
-      <rect x="0" y="101" width="100%" height="9" fill="#C9A24B" opacity=".55" />
-    </svg>
+    <div class="scene__hem"></div>
     <div class="scene__curtain scene__curtain--left"></div>
     <div class="scene__curtain scene__curtain--right"></div>
     <div class="scene__valance"></div>
@@ -323,47 +245,17 @@
     <div class="cover__light" aria-hidden="true"></div>
     <div class="petals" aria-hidden="true"></div>
     <div class="cover__content">
-      <!-- kbach frame: bands, corner pieces, top flower + swag, lotus-bud crest -->
-      <div class="kframe" aria-hidden="true">
-        <div class="kframe__band kframe__band--top"></div>
-        <div class="kframe__band kframe__band--right"></div>
-        <div class="kframe__band kframe__band--bottom"></div>
-        <div class="kframe__band kframe__band--left"></div>
-        <svg class="kframe__arch" viewBox="0 0 300 64" preserveAspectRatio="none">
-          <path class="kframe__arch-outer"
-            d="M8 6 C40 6 62 42 100 44 C128 45 140 28 150 6 C160 28 172 45 200 44 C238 42 260 6 292 6" />
-          <path class="kframe__arch-inner"
-            d="M16 12 C46 12 64 48 100 50 C126 51 140 36 150 16 C160 36 174 51 200 50 C236 48 254 12 284 12" />
-          <use href="#i-khien" x="0" y="0" width="34" height="20" transform="translate(40 -4) scale(-1 1)" />
-          <use href="#i-khien" x="0" y="0" width="34" height="20" transform="translate(260 -4)" />
-          <use href="#i-khien" x="0" y="0" width="20" height="12"
-            transform="translate(112 44) rotate(-35) scale(-1 1)" />
-          <use href="#i-khien" x="0" y="0" width="20" height="12" transform="translate(188 44) rotate(35)" />
-        </svg>
-        <div class="kframe__crest"></div>
-        <span class="kframe__corner kframe__corner--tl"><svg>
-            <use href="#i-kcorner" />
-          </svg></span>
-        <span class="kframe__corner kframe__corner--tr"><svg>
-            <use href="#i-kcorner" />
-          </svg></span>
-        <span class="kframe__corner kframe__corner--bl"><svg>
-            <use href="#i-kcorner" />
-          </svg></span>
-        <span class="kframe__corner kframe__corner--br"><svg>
-            <use href="#i-kcorner" />
-          </svg></span>
-        <span class="kframe__medal"><svg>
-            <use href="#i-kflower" />
-          </svg></span>
+      <!-- silk sbai border: woven gold hems top and bottom, pearl rows, fine side lines -->
+      <div class="sbai" aria-hidden="true">
+        <div class="sbai__band sbai__band--top"></div>
+        <div class="sbai__band sbai__band--bottom"></div>
+        <div class="sbai__fringe sbai__fringe--top"></div>
+        <div class="sbai__fringe sbai__fringe--bottom"></div>
+        <div class="sbai__pearls sbai__pearls--top"></div>
+        <div class="sbai__pearls sbai__pearls--bottom"></div>
+        <div class="sbai__side sbai__side--left"></div>
+        <div class="sbai__side sbai__side--right"></div>
       </div>
-      <!-- jasmine + rumduol bunches in the bottom corners -->
-      <div class="bouquet bouquet--bl" aria-hidden="true"><svg>
-          <use href="#i-bouquet" />
-        </svg></div>
-      <div class="bouquet bouquet--br" aria-hidden="true"><svg>
-          <use href="#i-bouquet" />
-        </svg></div>
       <div class="sparkles" aria-hidden="true"></div>
 
       <header class="cover__top">
@@ -414,17 +306,23 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="inv-title">សូមគោរពអញ្ជើញ</h2>
           <p lang="en">Invitation</p>
         </header>
-        <p class="guest-line rise" id="guest-line" hidden>ជូនចំពោះ · <span lang="en">To</span> <strong
-            data-guest></strong></p>
         <p class="lead rise">យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស
           ក្នុងពិធីអាពាហ៍ពិពាហ៍ កូនប្រុស កូនស្រី របស់យើងខ្ញុំ</p>
         <p class="lead-en rise" lang="en">Together with our families, we request the honour of your presence at the
           wedding of our son and daughter.</p>
+        <!-- the couple on a silk sash -->
+        <div class="sash rise">
+          <p class="sash__names">
+            <span data-field="groom.kh"></span>
+            <span class="sash__amp" aria-hidden="true">&amp;</span>
+            <span data-field="bride.kh"></span>
+          </p>
+        </div>
         <div class="parents">
           <div class="parent rise">
             <svg class="parent__icon" aria-hidden="true">
@@ -451,7 +349,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="cd-title">រាប់ថយក្រោយ</h2>
           <p lang="en">Counting Down</p>
@@ -459,10 +357,24 @@
         <div class="cd-wrap" id="countdown-grid">
           <div class="cd-dial rise">
             <div class="sparkles" aria-hidden="true"></div>
-            <svg class="cd-dial__halo" aria-hidden="true">
-              <use href="#i-ring" />
-            </svg>
             <svg class="cd-dial__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <!-- silk ring: a circle of pearls with four woven lozenges, turning slowly -->
+              <g class="cd-dial__silk">
+                <circle class="cd-dial__pearls cd-dial__pearls--rim" cx="100" cy="100" r="99" pathLength="64" />
+                <circle class="cd-dial__pearls" cx="100" cy="100" r="99" pathLength="64" />
+                <g class="cd-dial__loz">
+                  <path d="M100 -7 L108 1 L100 9 L92 1 Z" />
+                  <path d="M100 191 L108 199 L100 207 L92 199 Z" />
+                  <path d="M-7 100 L1 92 L9 100 L1 108 Z" />
+                  <path d="M191 100 L199 92 L207 100 L199 108 Z" />
+                </g>
+                <g class="cd-dial__loz-in">
+                  <path d="M100 -2.5 L103.5 1 L100 4.5 L96.5 1 Z" />
+                  <path d="M100 195.5 L103.5 199 L100 202.5 L96.5 199 Z" />
+                  <path d="M-2.5 100 L1 96.5 L4.5 100 L1 103.5 Z" />
+                  <path d="M195.5 100 L199 96.5 L202.5 100 L199 103.5 Z" />
+                </g>
+              </g>
               <circle class="cd-dial__track" cx="100" cy="100" r="86" />
               <circle class="cd-dial__ticks" cx="100" cy="100" r="76" pathLength="60" />
               <circle class="cd-dial__sweep" id="cd-sweep" cx="100" cy="100" r="86" pathLength="60" />
@@ -502,7 +414,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="prog-title">កម្មវិធីមង្គលការ</h2>
           <p lang="en">Wedding Program</p>
@@ -518,7 +430,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="gal-title">រូបថតអនុស្សាវរីយ៍</h2>
           <p lang="en">Pre-wedding Gallery</p>
@@ -548,7 +460,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="film-title">វីដេអូមុនរៀបការ</h2>
           <p lang="en">Pre-wedding Film</p>
@@ -574,7 +486,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="loc-title">ទីតាំងកម្មវិធី</h2>
           <p lang="en">Location</p>
@@ -617,7 +529,7 @@
       <div class="page__in">
         <header class="sec-head rise">
           <svg aria-hidden="true">
-            <use href="#i-lotus-sm" />
+            <use href="#i-kflower" />
           </svg>
           <h2 id="contact-title">ទំនាក់ទំនង</h2>
           <p lang="en">Contact</p>
@@ -629,8 +541,8 @@
     <footer class="footer">
       <div class="sparkles" aria-hidden="true"></div>
       <div class="garland garland--footer" data-garland="64,44,28,18,28,44,64" aria-hidden="true"></div>
-      <svg class="footer__lotus" aria-hidden="true">
-        <use href="#i-lotus" />
+      <svg class="footer__flower" aria-hidden="true">
+        <use href="#i-kflower" />
       </svg>
       <p class="footer__kh"><span class="shine">វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ខ្ពង់ខ្ពស់</span></p>
       <p class="footer__en" lang="en">Your presence is our greatest honour</p>

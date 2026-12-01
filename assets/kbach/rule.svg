@@ -1,21 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="18" viewBox="0 0 220 18">
-  <!-- Section-heading rule: kbach hien curl-and-flame at each end, gold line, diamonds by the lotus -->
+  <!-- Section-heading rule in the silk sbai style: fine double gold lines with pearls,
+       a small woven lozenge at each end; the middle stays open for the kbach flower icon -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F3D99A" />
-      <stop offset=".6" stop-color="#C9A24B" />
-      <stop offset="1" stop-color="#8A6420" />
+    <linearGradient id="fade-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A24B" stop-opacity="0" />
+      <stop offset="1" stop-color="#C9A24B" />
     </linearGradient>
-    <g id="u">
-      <path d="M6 4 C14 -4 26 -8 36 -6 C32 -4 31 -2 33 -1 C37 -3 42 -4 46 -2 C42 0 39 2 39 4 C42 4 44 6 44 8 C39 7 34 8 28 10 C20 12 12 10 6 4 Z" />
-      <path d="M0 0 C0 -10 10 -16 18 -12 C24 -9 24 -1 18 1 C13 3 10 -2 13 -4 C11 -1 15 1 17 -2 C19 -6 15 -10 10 -9 C4 -8 2 -3 3 2 Z" />
+    <linearGradient id="fade-r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A24B" />
+      <stop offset="1" stop-color="#C9A24B" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4D2" />
+      <stop offset=".5" stop-color="#D9B661" />
+      <stop offset="1" stop-color="#9C7430" />
+    </linearGradient>
+    <g id="loz">
+      <path d="M0 -5.5 L5.5 0 L0 5.5 L-5.5 0 Z" fill="url(#gold)" stroke="#8A6420" stroke-width=".6" />
+      <path d="M0 -2.8 L2.8 0 L0 2.8 L-2.8 0 Z" fill="#FFF8E6" stroke="#B8923F" stroke-width=".4" />
+      <circle r=".8" fill="#C9A24B" />
     </g>
+    <g id="pearl"><circle r="1.5" fill="#FFFDF7" stroke="#C9A24B" stroke-width=".6" /></g>
   </defs>
-  <g fill="url(#g)" stroke="#8A6420" stroke-width="1" stroke-linejoin="round">
-    <use href="#u" transform="translate(26 9.5) scale(-.5 .5)" />
-    <use href="#u" transform="translate(194 9.5) scale(.5)" />
-    <path d="M80 9.5 l3.5 -3.5 3.5 3.5 -3.5 3.5 z" stroke-width=".4" />
-    <path d="M133 9.5 l3.5 -3.5 3.5 3.5 -3.5 3.5 z" stroke-width=".4" />
-  </g>
-  <path d="M26 9.5 H79 M141 9.5 H194" stroke="#C9A24B" stroke-width="1.1" />
+  <!-- left -->
+  <path d="M2 8 H78" stroke="url(#fade-l)" stroke-width=".9" />
+  <path d="M10 10.6 H78" stroke="url(#fade-l)" stroke-width=".5" />
+  <use href="#pearl" x="34" y="9.3" />
+  <use href="#pearl" x="46" y="9.3" />
+  <use href="#pearl" x="58" y="9.3" />
+  <use href="#loz" x="84" y="9.3" />
+  <!-- right -->
+  <path d="M142 8 H218" stroke="url(#fade-r)" stroke-width=".9" />
+  <path d="M142 10.6 H210" stroke="url(#fade-r)" stroke-width=".5" />
+  <use href="#pearl" x="162" y="9.3" />
+  <use href="#pearl" x="174" y="9.3" />
+  <use href="#pearl" x="186" y="9.3" />
+  <use href="#loz" x="136" y="9.3" />
 </svg>

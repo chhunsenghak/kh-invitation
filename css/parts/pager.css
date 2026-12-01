@@ -153,3 +153,74 @@ html.pager body {
     transform: translateY(6px);
   }
 }
+
+/* ---------- slim silk sbai frame around every page (matches the cover) ---------- */
+.page-silk {
+  position: absolute;
+  inset: 0;
+  z-index: 55; /* above the pages, below the dots and the arrow */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
+}
+.is-open .page-silk {
+  opacity: 1;
+}
+.page-silk__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  overflow: hidden;
+  background: url("../../assets/kbach/sbai.svg") center / 16px 18px repeat-x;
+}
+.page-silk__band--top {
+  top: 0;
+  box-shadow: 0 2px 8px -3px rgba(90, 50, 8, 0.45);
+}
+.page-silk__band--bottom {
+  bottom: 0;
+  box-shadow: 0 -2px 8px -3px rgba(90, 50, 8, 0.45);
+}
+.page-silk__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 250, 230, 0.75) 50%, transparent 65%) 0 0 / 60% 100% no-repeat;
+  mix-blend-mode: soft-light;
+  animation: sbai-shine 7s ease-in-out infinite;
+}
+.page-silk__band--bottom::after {
+  animation-delay: 3.5s;
+}
+.page-silk__pearls {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 6px;
+  background: radial-gradient(circle at 50% 50%, #fffdf7 0 1.2px, #e3cfa1 1.7px, transparent 2.2px) center / 8px 6px repeat-x;
+}
+.page-silk__pearls--top {
+  top: 20px;
+}
+.page-silk__pearls--bottom {
+  bottom: 20px;
+}
+.page-silk__side {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  width: 3px;
+  border-left: 1px solid rgba(201, 162, 75, 0.85);
+  border-right: 0.6px solid rgba(201, 162, 75, 0.45);
+}
+.page-silk__side--left {
+  left: 4px;
+}
+.page-silk__side--right {
+  right: 4px;
+}
+/* the arrow sits just above the bottom hem */
+.pager .pager-hint {
+  bottom: calc(26px + env(safe-area-inset-bottom));
+}

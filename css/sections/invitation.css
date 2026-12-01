@@ -53,33 +53,6 @@
   line-height: 1.75;
 }
 
-#invitation {
-  --scroll-w: calc(
-    min(100vw, var(--col)) - 24px
-  ); /* the scroll's drawn width */
-  padding: calc(var(--scroll-w) * 0.2 + 34px) 62px
-    calc(var(--scroll-w) * 0.25 + 36px);
-}
-
-#invitation::before {
-  content: "";
-  position: absolute;
-  inset: 22px 12px;
-  z-index: 0;
-  pointer-events: none;
-  border: 0 solid transparent;
-  border-image-source: url("../../assets/frames/scroll.webp");
-  border-image-slice: 310 105 185 105 fill;
-  border-image-width: calc(var(--scroll-w) * 0.4212) 14.27%
-    calc(var(--scroll-w) * 0.2514) 14.27%;
-  border-image-repeat: stretch;
-}
-
-#invitation > * {
-  position: relative;
-  z-index: 1;
-}
-
 #invitation .parents {
   gap: 8px;
 }
@@ -169,12 +142,51 @@
   white-space: nowrap;
 }
 
+/* ---------- the letter page: soft cream, the couple on a silk sash ---------- */
 #invitation {
-  background:
-    url("../../assets/kbach/damask.svg") center / 44px 44px repeat,
-    radial-gradient(ellipse 90% 70% at 50% 40%, #f6dc98 0%, #e2b964 55%, #c08c35 100%);
+  background: radial-gradient(ellipse 95% 65% at 50% 42%, #fffbf3 0%, var(--cream) 55%, var(--cream-2) 100%);
 }
 
-#invitation::before {
-  filter: drop-shadow(0 14px 22px rgba(90, 50, 8, 0.45));
+/* the couple's names on a cream plate, with fine gold lines running out to both sides */
+.sash {
+  position: relative;
+  margin: 24px 0 4px;
+  background:
+    linear-gradient(90deg, transparent, #c9a24b 25%, #c9a24b 75%, transparent) center calc(50% - 2px) / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(201, 162, 75, 0.5) 25%, rgba(201, 162, 75, 0.5) 75%, transparent) center calc(50% + 2px) / 100% 1px no-repeat;
+}
+.sash__names {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 40px);
+  padding: 4px 20px;
+  border: 1px solid #c9a24b;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf6, #fbf0d8);
+  box-shadow:
+    inset 0 0 0 3px #fffdf6,
+    inset 0 0 0 4px rgba(201, 162, 75, 0.5),
+    0 4px 10px -4px rgba(90, 50, 8, 0.45);
+  font-family: var(--moul);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--brown);
+  white-space: nowrap;
+}
+.sash__amp {
+  font-family: var(--en);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--gold-ink);
+}
+
+/* short phones: a little less space so the letter fits without scrolling */
+@media (max-height: 720px) {
+  #invitation {
+    padding-top: 56px;
+    padding-bottom: 52px;
+  }
 }

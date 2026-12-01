@@ -295,3 +295,105 @@
   letter-spacing: 0.06em;
   font-variant-numeric: lining-nums;
 }
+
+/* ============ silk sbai style ============ */
+
+/* day tabs: the chosen day is a small silk plate with a double gold edge and a
+   woven lozenge on each side (like the guest-name plate on the cover) */
+.day-tab {
+  position: relative;
+  border: 1px solid #c9a24b;
+  border-radius: 4px;
+  background: #fffaf0;
+}
+.day-tab.is-active {
+  background: linear-gradient(180deg, #fbefcf 0%, #f1dba6 100%);
+  border-color: #a97f30;
+  box-shadow:
+    inset 0 0 0 3px #fffaf0,
+    inset 0 0 0 4px rgba(169, 127, 48, 0.6),
+    0 8px 16px -8px rgba(90, 50, 8, 0.5);
+}
+.day-tab.is-active::before,
+.day-tab.is-active::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff4d2, #d9b661 50%, #9c7430);
+  box-shadow: 0 0 0 1.5px #fffaf0, 0 0 0 2.5px #b8923f;
+}
+.day-tab.is-active::before {
+  left: -5px;
+}
+.day-tab.is-active::after {
+  right: -5px;
+}
+
+/* date under the tabs, with the silk divider below it */
+.day-date {
+  padding-bottom: 14px;
+  background: url("../../assets/kbach/divider.svg") center bottom / 160px 10px no-repeat;
+}
+
+/* the line joining the ceremonies: a string of pearls */
+.timeline::before {
+  left: 17px;
+  width: 6px;
+  background: radial-gradient(circle at 50% 50%, #fffdf7 0 1.6px, #d9c08a 2.2px, transparent 2.8px) center top / 6px 9px repeat-y;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ceremony icon on a woven gold lozenge with a cream centre (the motif of the sbai hem) */
+.pg__icon {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pg__icon::before,
+.pg__icon::after {
+  content: "";
+  position: absolute;
+  transform: rotate(45deg);
+  transition: background 0.35s;
+}
+.pg__icon::before {
+  inset: 4px;
+  background: linear-gradient(135deg, #fff4d2 0%, #d9b661 50%, #9c7430 100%);
+  border: 1px solid #8a6420;
+  box-shadow:
+    0 0 0 3px var(--cream),
+    0 5px 10px rgba(90, 50, 8, 0.3);
+}
+.pg__icon::after {
+  inset: 9px;
+  background: #fff8e6;
+  border: 0.75px solid #b8923f;
+}
+.pg__icon .ico {
+  position: relative;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+}
+.pg__icon .ico--wide {
+  width: 20px;
+  height: 11px;
+}
+.pg.is-open .pg__icon {
+  background: none;
+}
+.pg.is-open .pg__icon::after {
+  background: #fbe9bd;
+}
+
+/* the opened details start under a row of pearls instead of a dashed line */
+.pg__about {
+  border-top: 0;
+  padding-top: 14px;
+  background: radial-gradient(circle at 50% 50%, #fffdf7 0 1.3px, #d9c08a 1.8px, transparent 2.3px) left top / 8px 6px repeat-x;
+}

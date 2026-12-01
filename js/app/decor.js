@@ -1,5 +1,5 @@
 /* ============================================================
-   Decorations: falling flowers, gold dust, sparkles, gold chains.
+   Decorations: falling flowers, gold dust, sparkles, hanging pearl strands.
    ============================================================ */
 (function (U) {
   "use strict";
@@ -61,7 +61,7 @@
     }
   }
 
-  /* hanging gold chains: data-garland="len,len,..." (px per strand) */
+  /* hanging pearl strands: data-garland="len,len,..." (px per strand) */
   function makeGarland(box) {
     var lens = String(box.getAttribute("data-garland") || "")
       .split(",")
@@ -104,22 +104,15 @@
     s.style.setProperty("--len", len + "px");
     s.style.setProperty("--dur", rand(3.2, 5.2).toFixed(1) + "s");
     s.style.setProperty("--delay", "-" + rand(0, 5).toFixed(1) + "s");
-    // gold chain: beads, with a small kbach flower every third link
+    // pearl strand: pearls, with a small woven gold lozenge every third link
     var steps = Math.max(1, Math.floor(len / 10));
     for (var k = 0; k < steps; k++) {
-      var y = 5 + k * 10;
-      if (k % 3 === 2) {
-        var f = U.icon("i-kflower", "strand__f");
-        f.style.top = y + "px";
-        f.style.setProperty("--sz", "11px");
-        s.appendChild(f);
-      } else {
-        var bead = el("span", "strand__bead");
-        bead.style.top = y + "px";
-        s.appendChild(bead);
-      }
+      var bead = el("span", k % 3 === 2 ? "strand__loz" : "strand__bead");
+      bead.style.top = 5 + k * 10 + "px";
+      s.appendChild(bead);
     }
-    var end = U.icon("i-kdrop", "strand__end");
+    // a larger woven lozenge at the end
+    var end = el("span", "strand__end");
     end.style.top = len + "px";
     s.appendChild(end);
     return s;

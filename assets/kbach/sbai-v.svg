@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 36 32">
+  <!-- Vertical version of sbai.svg (same woven hem, turned to run top to bottom) -->
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3DFAE" />
+      <stop offset=".45" stop-color="#E7CB8A" />
+      <stop offset=".55" stop-color="#EBD196" />
+      <stop offset="1" stop-color="#D9B866" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4D2" />
+      <stop offset=".5" stop-color="#D9B661" />
+      <stop offset="1" stop-color="#9C7430" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(36 0) rotate(90)">
+  <!-- (rotated) Woven sbai (silk sash) hem, one repeat: champagne-gold silk, fine gold rules,
+       a lozenge with a small kbach flower bud, and tiny woven dots between. Repeats left to right. -->
+  
+  <rect width="32" height="36" fill="url(#silk)" />
+  <!-- double gold rules near both edges -->
+  <rect y="2" width="32" height="1.4" fill="#A97F30" />
+  <rect y="4.4" width="32" height=".6" fill="#FFF4D2" opacity=".8" />
+  <rect y="31" width="32" height=".6" fill="#FFF4D2" opacity=".8" />
+  <rect y="32.6" width="32" height="1.4" fill="#A97F30" />
+  <!-- small woven teeth along the rules -->
+  <path d="M0 6 L4 9 L8 6 L12 9 L16 6 L20 9 L24 6 L28 9 L32 6" fill="none" stroke="#B8923F" stroke-width=".7" />
+  <path d="M0 30 L4 27 L8 30 L12 27 L16 30 L20 27 L24 30 L28 27 L32 30" fill="none" stroke="#B8923F" stroke-width=".7" />
+  <!-- lozenge with a kbach flower bud -->
+  <path d="M16 10.5 L23.5 18 L16 25.5 L8.5 18 Z" fill="url(#gold)" stroke="#8A6420" stroke-width=".7" />
+  <path d="M16 13.2 L20.8 18 L16 22.8 L11.2 18 Z" fill="#FFF8E6" stroke="#B8923F" stroke-width=".5" />
+  <g fill="#C9A24B">
+    <path d="M16 14.6 C17.3 15.8 17.3 17 16 18 C14.7 17 14.7 15.8 16 14.6 Z" />
+    <path d="M16 21.4 C17.3 20.2 17.3 19 16 18 C14.7 19 14.7 20.2 16 21.4 Z" />
+    <path d="M12.6 18 C13.8 16.7 15 16.7 16 18 C15 19.3 13.8 19.3 12.6 18 Z" />
+    <path d="M19.4 18 C18.2 16.7 17 16.7 16 18 C17 19.3 18.2 19.3 19.4 18 Z" />
+  </g>
+  <circle cx="16" cy="18" r=".9" fill="#FFF4D2" />
+  <!-- woven dots between lozenges -->
+  <circle cx="0" cy="18" r="1.3" fill="#A97F30" />
+  <circle cx="32" cy="18" r="1.3" fill="#A97F30" />
+  <circle cx="3.2" cy="14.5" r=".6" fill="#A97F30" />
+  <circle cx="3.2" cy="21.5" r=".6" fill="#A97F30" />
+  <circle cx="28.8" cy="14.5" r=".6" fill="#A97F30" />
+  <circle cx="28.8" cy="21.5" r=".6" fill="#A97F30" />
+</g>
+</svg>

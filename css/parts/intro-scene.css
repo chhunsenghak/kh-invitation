@@ -1,4 +1,5 @@
-/* Opening scene shown after tapping Open: curtains, monogram, gold dust */
+/* Opening scene shown after tapping Open: silk drapes with woven sbai hems slide apart,
+   the couple's monogram appears, gold dust falls */
 
 .scene {
   position: fixed;
@@ -126,62 +127,11 @@
   animation-delay: 1.6s;
 }
 
-.scene__rail {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 110px;
-}
-
-/* curtains that draw back */
-.scene__curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 40%;
-}
-
-.scene__curtain--left {
-  left: 0;
-  transform-origin: left center;
-  border-right: 3px solid #d9b661;
-}
-
-.scene__curtain--right {
-  right: 0;
-  transform-origin: right center;
-  border-left: 3px solid #d9b661;
-}
-
-.scene.is-playing .scene__curtain {
-  animation: curtain-open 3.2s cubic-bezier(0.6, 0.05, 0.25, 1) 0.55s both;
-}
-
-.scene__valance {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  z-index: 3;
-  height: 50px;
-}
-
-.scene__valance::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 20px;
-}
-
-.scene__skip {
+.scene.is-playing .scene__skip {
   position: absolute;
   z-index: 4;
   left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  bottom: calc(54px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   min-height: 36px;
   padding: 0 16px;
@@ -196,7 +146,7 @@
   cursor: pointer;
 }
 
-/* gold silk curtains on warm cream light */
+/* warm cream light behind the drapes */
 .scene {
   background: radial-gradient(
     ellipse 90% 70% at 50% 44%,
@@ -208,50 +158,9 @@
   );
 }
 
-.scene__curtain {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(90, 50, 8, 0.25),
-      rgba(0, 0, 0, 0) 28%,
-      rgba(0, 0, 0, 0) 70%,
-      rgba(90, 50, 8, 0.3)
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #a97f30 0px,
-      #d9b661 9px,
-      #f3d99a 15px,
-      #d9b661 22px,
-      #a97f30 31px
-    );
-  box-shadow: 0 0 40px rgba(90, 50, 8, 0.4);
-}
-
-.scene__valance {
-  background: linear-gradient(180deg, #8a6420, #c9a24b);
-  box-shadow:
-    inset 0 -2px 0 #fff1c9,
-    0 6px 14px rgba(90, 50, 8, 0.35);
-}
-
-.scene__valance::after {
-  background: radial-gradient(
-      circle at 50% 0,
-      #c9a24b 14px,
-      #fff1c9 14px 16px,
-      transparent 16.5px
-    )
-    0 0 / 38px 20px repeat-x;
-}
-
 .scene__eyebrow,
 .scene__names {
   color: var(--ink);
-}
-
-.scene__rail rect:last-child {
-  fill: #c9a24b;
 }
 
 .scene__mono [data-mono] {
@@ -293,11 +202,83 @@
   }
 }
 
-@keyframes curtain-open {
-  from {
-    transform: scaleX(1);
-  }
+
+/* ---------- silk drapes ---------- */
+.scene__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 52%;
+  box-shadow: 0 0 34px rgba(90, 50, 8, 0.35);
+}
+/* soft ivory-champagne silk folds, a woven sbai hem down the inner edge and along the bottom */
+.scene__curtain--left {
+  left: 0;
+  background:
+    url("../../assets/kbach/sbai-v.svg") right top / 30px 27px repeat-y,
+    url("../../assets/kbach/sbai.svg") left bottom / 27px 30px repeat-x,
+    linear-gradient(180deg, rgba(90, 50, 8, 0.18), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 75%, rgba(90, 50, 8, 0.2)),
+    repeating-linear-gradient(90deg, #ead3a0 0, #f8ecd0 14px, #fffaf0 22px, #f3e0b4 34px, #e5c98d 44px);
+}
+.scene__curtain--right {
+  right: 0;
+  background:
+    url("../../assets/kbach/sbai-v.svg") left top / 30px 27px repeat-y,
+    url("../../assets/kbach/sbai.svg") right bottom / 27px 30px repeat-x,
+    linear-gradient(180deg, rgba(90, 50, 8, 0.18), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 75%, rgba(90, 50, 8, 0.2)),
+    repeating-linear-gradient(90deg, #e5c98d 0, #f3e0b4 10px, #fffaf0 22px, #f8ecd0 30px, #ead3a0 44px);
+}
+/* the drapes slide apart (the hems stay crisp) */
+.scene.is-playing .scene__curtain--left {
+  animation: drape-left 3.2s cubic-bezier(0.6, 0.05, 0.25, 1) 0.55s both;
+}
+.scene.is-playing .scene__curtain--right {
+  animation: drape-right 3.2s cubic-bezier(0.6, 0.05, 0.25, 1) 0.55s both;
+}
+@keyframes drape-left {
   to {
-    transform: scaleX(0.26);
+    transform: translateX(-78%);
   }
+}
+@keyframes drape-right {
+  to {
+    transform: translateX(78%);
+  }
+}
+
+/* woven sbai band across the top with pearls, and another along the bottom */
+.scene__valance,
+.scene__hem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 36px;
+  background: url("../../assets/kbach/sbai.svg") center / 32px 36px repeat-x;
+}
+.scene__valance {
+  top: 0;
+  box-shadow: 0 4px 12px -4px rgba(90, 50, 8, 0.5);
+}
+.scene__hem {
+  bottom: 0;
+  box-shadow: 0 -4px 12px -4px rgba(90, 50, 8, 0.5);
+}
+.scene__valance::after,
+.scene__hem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: radial-gradient(circle at 50% 50%, #fffdf7 0 1.6px, #e3cfa1 2.2px, transparent 2.8px) center / 10px 8px repeat-x;
+}
+.scene__valance::after {
+  top: 100%;
+  margin-top: 4px;
+}
+.scene__hem::after {
+  bottom: 100%;
+  margin-bottom: 4px;
 }

@@ -18,7 +18,6 @@
   U.$$("[data-guest]").forEach(function (n) {
     n.textContent = guest || C.defaultGuest || "ភ្ញៀវកិត្តិយស";
   });
-  if (guest) U.$("#guest-line").hidden = false;
 
   /* parents */
   function fillParents(id, list) {
